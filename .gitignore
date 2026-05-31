@@ -24,3 +24,7 @@ venv/
 
 # 数据文件（可能很大或敏感）
 data/mem_dumps/
+
+# Files larger than 100MB (GitHub LFS limit)
+tools/dotnet_dumper/isky_base_0x400000_dump.exe_angr_rtdb_2499ffc3ba99408f84f052267f10fe4c/data.mdb
+tools/ghidra/ghidra_project/IskyProject.rep/idata/00/~00000000.db/db.1.gbf
