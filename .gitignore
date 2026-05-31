@@ -24,12 +24,3 @@ venv/
 
 # 数据文件（可能很大或敏感）
 data/mem_dumps/
-
-# Ghidra project large files
-tools/ghidra/ghidra_project/
-
-# Large dump files
-tools/dotnet_dumper/*.exe_angr_rtdy*/
-tools/dotnet_dumper/data.mdb
-*.mdb
-
