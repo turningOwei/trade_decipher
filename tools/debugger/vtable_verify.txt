@@ -1,0 +1,86 @@
+// x64dbg script for verifying vtable call chain in isky.exe
+// Usage: Run this script after attaching to isky.exe process
+
+// ============================================================
+// VTable Address: 0x00A0D328 (CandleProcessor)
+// ============================================================
+
+log "=== VTable Verification Script ==="
+
+// Key function addresses from vtable analysis
+$vt_addr = 0x00A0D328
+$process_candle = 0x005A9EB0   // Slot 0xB8
+$copy_raw = 0x00591DF0         // Slot 0xB0
+$load_raw = 0x005AA130         // Slot 0xA8
+$fetch_records = 0x005AA360    // Slot 0x88
+$write_records = 0x005A89E0    // Slot 0x98
+
+// Global pointers
+$container_ptr = 0x00C90B34
+$config_ptr = 0x00C90C3C
+
+log "VTable address: {0x00A0D328}"
+
+// ============================================================
+// Step 1: Verify global container pointer
+// ============================================================
+log "=== Step 1: Reading global pointers ==="
+
+// Read DAT_00C90B34 (main container)
+bp 0x00C90B34, "log 'Container read at 0x00C90B34'"
+run
+
+// ============================================================
+// Step 2: Set breakpoint on ProcessCandleData (Slot 0xB8)
+// ============================================================
+log "=== Step 2: Setting breakpoints on vtable functions ==="
+
+// Main processing function
+bp 0x005A9EB0
+log "Breakpoint set at ProcessCandleData (0x005A9EB0)"
+
+// Helper functions
+bp 0x005AA360
+log "Breakpoint set at FetchCandleRecords (0x005AA360)"
+
+bp 0x005AA130
+log "Breakpoint set at LoadRawCandleData (0x005AA130)"
+
+bp 0x00591DF0
+log "Breakpoint set at CopyRawRecords (0x00591DF0)"
+
+bp 0x005A89E0
+log "Breakpoint set at WriteCandleRecords (0x005A89E0)"
+
+// ============================================================
+// Step 3: Run and capture calls
+// ============================================================
+log "=== Step 3: Running until first breakpoint ==="
+log "Waiting for candle processing to trigger..."
+log "Tip: Trigger by switching period type or refreshing data in isky.exe"
+
+run
+
+// ============================================================
+// When breakpoint hits, analyze this pointer and vtable
+// ============================================================
+// Commands to run when breakpoint hits:
+// log "=== Breakpoint hit ==="
+// log "ECX (this pointer): {ecx}"
+// log "EDX: {edx}"
+// log "Stack: {[esp]}"
+// log "Stack+4: {[esp+4]}"
+// log "Stack+8: {[esp+8]}"
+//
+// // Verify vtable
+// $this = ecx
+// log "VTable from this: {[ecx]}"
+// cmp [ecx], 0x00A0D328
+// log "VTable match: {result}"
+//
+// // Read object fields
+// log "Object +0x33D0: {[ecx+0x33D0]}"
+// log "Object +0x06C: {[ecx+0x06C]}"
+
+log "=== Script loaded. Press F9 to continue execution ==="
+log "Breakpoints will trigger when candle data is processed"

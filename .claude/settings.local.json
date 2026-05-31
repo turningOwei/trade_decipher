@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xxd \"E:/trade/USERS/color.dat\")",
+      "Bash(xxd \"E:/trade/DATA/DriverRTA/MIN.DY2\")"
+    ]
+  }
+}
